@@ -389,6 +389,83 @@ app.post('/api/demo-request', (req, res) => {
   }
 });
 
+// --------------- Admin Routes (password protected) ---------------
+const ADMIN_PASS = process.env.ADMIN_PASS || 'microsis2026';
+
+function adminAuth(req, res, next) {
+  const auth = req.headers.authorization;
+  if (!auth || auth !== `Bearer ${ADMIN_PASS}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+}
+
+// GET /api/admin/leads
+app.get('/api/admin/leads', adminAuth, (req, res) => {
+  const results = db.exec('SELECT * FROM leads ORDER BY created_at DESC');
+  if (!results.length) return res.json({ success: true, leads: [] });
+  const cols = results[0].columns;
+  const leads = results[0].values.map(row => {
+    const obj = {};
+    cols.forEach((c, i) => obj[c] = row[i]);
+    return obj;
+  });
+  res.json({ success: true, leads });
+});
+
+// GET /api/admin/demo-requests
+app.get('/api/admin/demo-requests', adminAuth, (req, res) => {
+  const results = db.exec('SELECT * FROM demo_requests ORDER BY created_at DESC');
+  if (!results.length) return res.json({ success: true, demos: [] });
+  const cols = results[0].columns;
+  const demos = results[0].values.map(row => {
+    const obj = {};
+    cols.forEach((c, i) => obj[c] = row[i]);
+    return obj;
+  });
+  res.json({ success: true, demos });
+});
+
+// GET /api/admin/orders
+app.get('/api/admin/orders', adminAuth, (req, res) => {
+  const results = db.exec('SELECT o.*, c.first_name, c.last_name, c.email, c.phone, c.company FROM orders o JOIN customers c ON o.customer_id = c.id ORDER BY o.created_at DESC');
+  if (!results.length) return res.json({ success: true, orders: [] });
+  const cols = results[0].columns;
+  const orders = results[0].values.map(row => {
+    const obj = {};
+    cols.forEach((c, i) => obj[c] = row[i]);
+    return obj;
+  });
+  res.json({ success: true, orders });
+});
+
+// GET /api/admin/newsletter
+app.get('/api/admin/newsletter', adminAuth, (req, res) => {
+  const results = db.exec('SELECT * FROM newsletter_subscribers ORDER BY subscribed_at DESC');
+  if (!results.length) return res.json({ success: true, subscribers: [] });
+  const cols = results[0].columns;
+  const subscribers = results[0].values.map(row => {
+    const obj = {};
+    cols.forEach((c, i) => obj[c] = row[i]);
+    return obj;
+  });
+  res.json({ success: true, subscribers });
+});
+
+// GET /api/admin/stats
+app.get('/api/admin/stats', adminAuth, (req, res) => {
+  const leadsCount = db.exec('SELECT COUNT(*) FROM leads')[0]?.values[0][0] || 0;
+  const demosCount = db.exec('SELECT COUNT(*) FROM demo_requests')[0]?.values[0][0] || 0;
+  const ordersCount = db.exec('SELECT COUNT(*) FROM orders')[0]?.values[0][0] || 0;
+  const subsCount = db.exec('SELECT COUNT(*) FROM newsletter_subscribers')[0]?.values[0][0] || 0;
+  res.json({ success: true, stats: { leads: leadsCount, demos: demosCount, orders: ordersCount, subscribers: subsCount } });
+});
+
+// Serve admin page
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
 // Fallback to index.html for SPA
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
