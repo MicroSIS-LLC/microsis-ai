@@ -1,7 +1,7 @@
 const https = require('https');
 const TOKEN = process.env.IG_TOKEN;
 const UID = '34545261891786172';
-const IMAGE = 'https://microsis-ai.onrender.com/marketing/crewai-post-image.svg';
+const IMAGE = 'https://raw.githubusercontent.com/jhemachandra/microsis-ai/main/marketing/crewai-post-image.png';
 
 const CAPTION = `The future of AI isn't one model. It's a team of agents working together. 🤖⚡
 

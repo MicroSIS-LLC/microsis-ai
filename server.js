@@ -273,6 +273,7 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/marketing', express.static(path.join(__dirname, 'marketing')));
 
 // --------------- Helper ---------------
 function generateOrderNumber() {
