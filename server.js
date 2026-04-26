@@ -157,7 +157,7 @@ const products = [
       { title: 'Telehealth', desc: 'Real-time translation for patient consultations. Break language barriers in healthcare delivery.' }
     ],
     plans: [
-      { name: 'Creator', price: 29, annualPrice: 23, features: ['2 hours of generation/month', '5 voice clones', '10 languages', 'Standard quality', 'API access', 'Email support'] },
+      { name: 'Creator', price: 20, annualPrice: 16, features: ['2 hours of generation/month', '5 voice clones', '10 languages', 'Standard quality', 'API access', 'Email support'] },
       { name: 'Business', price: 149, annualPrice: 119, popular: true, features: ['20 hours of generation/month', '25 voice clones', '40+ languages', 'HD quality', 'Voice agents (5 concurrent)', 'Priority support', 'Analytics dashboard'] },
       { name: 'Enterprise', price: 599, annualPrice: 479, features: ['Unlimited generation', 'Unlimited voice clones', 'All languages', 'Ultra-HD quality', 'Unlimited voice agents', 'Custom model training', 'On-premise option', 'Dedicated support'] }
     ]
