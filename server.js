@@ -247,7 +247,7 @@ const products = [
       { title: 'Government & Defense', desc: 'FedRAMP-ready security operations, NIST framework compliance, and advanced persistent threat detection.' }
     ],
     plans: [
-      { name: 'Shield', price: 79, annualPrice: 63, features: ['Up to 50 endpoints', 'Real-time threat detection', 'Email phishing protection', 'Weekly vulnerability scans', 'Basic incident response', 'Email support'] },
+      { name: 'Shield', price: 69, annualPrice: 55, features: ['Up to 50 endpoints', 'Real-time threat detection', 'Email phishing protection', 'Weekly vulnerability scans', 'Basic incident response', 'Email support'] },
       { name: 'Fortress', price: 349, annualPrice: 279, popular: true, features: ['Up to 500 endpoints', 'Advanced AI threat detection', 'Full email security suite', 'Daily vulnerability scans', 'Automated incident response', 'Dark web monitoring', '24/7 support', 'SIEM integration'] },
       { name: 'Enterprise', price: 999, annualPrice: 799, features: ['Unlimited endpoints', 'Custom AI threat models', 'Complete email security', 'Continuous scanning', 'Full SOC operations', 'Threat hunting team', 'Custom integrations', 'Dedicated CISO advisor'] }
     ]
