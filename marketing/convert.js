@@ -1,7 +1,7 @@
 const sharp = require('C:/Users/abc123/AppData/Roaming/npm/node_modules/openclaw/node_modules/sharp');
 const fs = require('fs');
-const svgBuf = fs.readFileSync('C:/Users/abc123/.openclaw/workspace/microsis/marketing/daily-post.svg');
-sharp(svgBuf)
+const svg = fs.readFileSync('C:/Users/abc123/.openclaw/workspace/microsis/marketing/daily-post.svg');
+sharp(svg)
   .resize(1080, 1080)
   .png()
   .toFile('C:/Users/abc123/.openclaw/workspace/microsis/marketing/daily-post.png')
