@@ -5,34 +5,26 @@
       <stop offset="100%" style="stop-color:#0d1b3e;stop-opacity:1" />
     </linearGradient>
     <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#6c47ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="barGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+    <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a3e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f0f2a;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="barGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="barGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#34d399;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="barGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+    <linearGradient id="statGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#6c47ff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.3" />
     </linearGradient>
     <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="softGlow">
-      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -44,7 +36,7 @@
   <rect width="1080" height="1080" fill="url(#bgGrad)"/>
 
   <!-- Grid lines (subtle) -->
-  <g opacity="0.05" stroke="#7c3aed" stroke-width="1">
+  <g opacity="0.06" stroke="#6c47ff" stroke-width="1">
     <line x1="0" y1="216" x2="1080" y2="216"/>
     <line x1="0" y1="432" x2="1080" y2="432"/>
     <line x1="0" y1="648" x2="1080" y2="648"/>
@@ -55,111 +47,101 @@
     <line x1="864" y1="0" x2="864" y2="1080"/>
   </g>
 
+  <!-- Glowing orb top-right -->
+  <circle cx="950" cy="120" r="180" fill="#6c47ff" opacity="0.08" filter="url(#softglow)"/>
+  <!-- Glowing orb bottom-left -->
+  <circle cx="120" cy="960" r="150" fill="#00d4ff" opacity="0.07" filter="url(#softglow)"/>
+
   <!-- Top accent bar -->
-  <rect x="0" y="0" width="1080" height="6" fill="url(#accentGrad)"/>
+  <rect x="0" y="0" width="1080" height="5" fill="url(#accentGrad)"/>
 
-  <!-- Glow orb top-right -->
-  <circle cx="950" cy="120" r="180" fill="#7c3aed" opacity="0.08"/>
-  <!-- Glow orb bottom-left -->
-  <circle cx="130" cy="960" r="200" fill="#06b6d4" opacity="0.07"/>
+  <!-- MICROSIS branding top -->
+  <text x="540" y="68" font-family="'Arial Black', Arial, sans-serif" font-size="22" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" letter-spacing="6">MICROSIS.AI</text>
+  <text x="540" y="92" font-family="Arial, sans-serif" font-size="13" fill="#6c47ff" text-anchor="middle" letter-spacing="3" opacity="0.8">ENTERPRISE AI COUNCIL</text>
 
-  <!-- Top label chip -->
-  <rect x="60" y="52" width="320" height="42" rx="21" fill="url(#accentGrad)" opacity="0.18"/>
-  <rect x="60" y="52" width="320" height="42" rx="21" fill="none" stroke="url(#accentGrad)" stroke-width="1.5"/>
-  <text x="220" y="79" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#a78bfa" text-anchor="middle" letter-spacing="3">🤖 AGENTIC AI REPORT</text>
+  <!-- Thin divider -->
+  <line x1="200" y1="108" x2="880" y2="108" stroke="url(#accentGrad)" stroke-width="0.8" opacity="0.5"/>
 
   <!-- Main headline -->
-  <text x="540" y="195" font-family="'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="900" fill="#ffffff" text-anchor="middle" filter="url(#glow)">AI AGENTS ARE</text>
-  <text x="540" y="272" font-family="'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" filter="url(#softGlow)">EATING SOFTWARE</text>
+  <text x="540" y="185" font-family="'Arial Black', Arial, sans-serif" font-size="52" font-weight="900" fill="#ffffff" text-anchor="middle" filter="url(#glow)">AGENTIC AI IS</text>
+  <text x="540" y="248" font-family="'Arial Black', Arial, sans-serif" font-size="52" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" filter="url(#glow)">EATING ENTERPRISE</text>
 
-  <!-- Subheading -->
-  <text x="540" y="328" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="400" fill="#94a3b8" text-anchor="middle">Enterprise Adoption Explodes in 2026</text>
+  <text x="540" y="294" font-family="Arial, sans-serif" font-size="20" fill="#a0a8c0" text-anchor="middle">The autonomous agent revolution is here. Are you ready?</text>
 
-  <!-- Divider line -->
-  <rect x="60" y="352" width="960" height="2" fill="url(#accentGrad)" opacity="0.5"/>
+  <!-- Stats row -->
+  <!-- Stat card 1 -->
+  <rect x="60" y="320" width="290" height="130" rx="16" fill="url(#cardGrad1)" stroke="#6c47ff" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="60" y="320" width="290" height="130" rx="16" fill="url(#statGrad)"/>
+  <text x="205" y="368" font-family="'Arial Black', Arial, sans-serif" font-size="46" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" filter="url(#glow)">78%</text>
+  <text x="205" y="398" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">of Fortune 500 deploying</text>
+  <text x="205" y="418" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">AI agents by end of 2026</text>
 
-  <!-- Big stat cards row -->
-  <!-- Card 1 -->
-  <rect x="60" y="370" width="295" height="130" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.6"/>
-  <text x="207" y="420" font-family="'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="900" fill="#a855f7" text-anchor="middle">78%</text>
-  <text x="207" y="450" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">of Fortune 500s</text>
-  <text x="207" y="472" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">use AI Agents in prod</text>
+  <!-- Stat card 2 -->
+  <rect x="395" y="320" width="290" height="130" rx="16" fill="url(#cardGrad1)" stroke="#6c47ff" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="395" y="320" width="290" height="130" rx="16" fill="url(#statGrad)"/>
+  <text x="540" y="368" font-family="'Arial Black', Arial, sans-serif" font-size="46" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" filter="url(#glow)">$47B</text>
+  <text x="540" y="398" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">Agentic AI market size</text>
+  <text x="540" y="418" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">projected for 2027</text>
 
-  <!-- Card 2 -->
-  <rect x="392" y="370" width="295" height="130" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#06b6d4" stroke-width="1.5" stroke-opacity="0.6"/>
-  <text x="539" y="420" font-family="'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="900" fill="#06b6d4" text-anchor="middle">$47B</text>
-  <text x="539" y="450" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">Agentic AI market</text>
-  <text x="539" y="472" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">size in 2026</text>
+  <!-- Stat card 3 -->
+  <rect x="730" y="320" width="290" height="130" rx="16" fill="url(#cardGrad1)" stroke="#6c47ff" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="730" y="320" width="290" height="130" rx="16" fill="url(#statGrad)"/>
+  <text x="875" y="368" font-family="'Arial Black', Arial, sans-serif" font-size="46" font-weight="900" fill="url(#accentGrad)" text-anchor="middle" filter="url(#glow)">40%</text>
+  <text x="875" y="398" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">avg cost reduction</text>
+  <text x="875" y="418" font-family="Arial, sans-serif" font-size="15" fill="#c0c8e0" text-anchor="middle">with agentic workflows</text>
 
-  <!-- Card 3 -->
-  <rect x="724" y="370" width="295" height="130" rx="16" fill="#ffffff" fill-opacity="0.04" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.6"/>
-  <text x="871" y="420" font-family="'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="900" fill="#10b981" text-anchor="middle">3.2x</text>
-  <text x="871" y="450" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">ROI lift vs</text>
-  <text x="871" y="472" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">manual workflows</text>
+  <!-- Center diagram label -->
+  <text x="540" y="490" font-family="'Arial Black', Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="2">THE MICROSIS AI COUNCIL</text>
+  <text x="540" y="514" font-family="Arial, sans-serif" font-size="14" fill="#6c8aff" text-anchor="middle">5 specialized agents. One unified enterprise brain.</text>
 
-  <!-- Section label -->
-  <text x="60" y="545" font-family="'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#64748b" letter-spacing="2">TOP USE CASES IN ENTERPRISE AI ↓</text>
+  <!-- Agent architecture diagram -->
+  <!-- Central hub -->
+  <circle cx="540" cy="630" r="52" fill="#0d0d2a" stroke="url(#accentGrad)" stroke-width="2.5" filter="url(#glow)"/>
+  <text x="540" y="624" font-family="'Arial Black', Arial, sans-serif" font-size="11" fill="url(#accentGrad)" text-anchor="middle" font-weight="900">DRONA</text>
+  <text x="540" y="641" font-family="Arial, sans-serif" font-size="10" fill="#a0a8c0" text-anchor="middle">ORCHESTRATOR</text>
 
-  <!-- Bar chart -->
-  <!-- Bar 1: Document Intelligence -->
-  <text x="60" y="585" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e2e8f0">Document Intelligence</text>
-  <rect x="60" y="594" width="820" height="26" rx="5" fill="#ffffff" fill-opacity="0.05"/>
-  <rect x="60" y="594" width="730" height="26" rx="5" fill="url(#barGrad1)"/>
-  <text x="808" y="613" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#a855f7">89%</text>
+  <!-- Agent nodes and connectors -->
+  <!-- DocMind - top left -->
+  <line x1="497" y1="590" x2="370" y2="530" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <circle cx="350" cy="516" r="38" fill="#0d0d2a" stroke="#6c47ff" stroke-width="1.5"/>
+  <text x="350" y="511" font-family="'Arial Black', Arial, sans-serif" font-size="10" fill="#a78bfa" text-anchor="middle" font-weight="900">DocMind</text>
+  <text x="350" y="525" font-family="Arial, sans-serif" font-size="9" fill="#7080a0" text-anchor="middle">Document AI</text>
 
-  <!-- Bar 2: Compliance Automation -->
-  <text x="60" y="650" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e2e8f0">Compliance Automation</text>
-  <rect x="60" y="659" width="820" height="26" rx="5" fill="#ffffff" fill-opacity="0.05"/>
-  <rect x="60" y="659" width="640" height="26" rx="5" fill="url(#barGrad2)"/>
-  <text x="726" y="678" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#06b6d4">78%</text>
+  <!-- VoiceForge - top right -->
+  <line x1="583" y1="590" x2="710" y2="530" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <circle cx="730" cy="516" r="38" fill="#0d0d2a" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="730" y="511" font-family="'Arial Black', Arial, sans-serif" font-size="10" fill="#67e8f9" text-anchor="middle" font-weight="900">VoiceForge</text>
+  <text x="730" y="525" font-family="Arial, sans-serif" font-size="9" fill="#7080a0" text-anchor="middle">Voice AI</text>
 
-  <!-- Bar 3: Predictive Analytics -->
-  <text x="60" y="715" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e2e8f0">Predictive Analytics</text>
-  <rect x="60" y="724" width="820" height="26" rx="5" fill="#ffffff" fill-opacity="0.05"/>
-  <rect x="60" y="724" width="558" height="26" rx="5" fill="url(#barGrad3)"/>
-  <text x="644" y="743" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#10b981">68%</text>
+  <!-- ComplianceAI - left -->
+  <line x1="488" y1="630" x2="290" y2="630" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <circle cx="252" cy="630" r="38" fill="#0d0d2a" stroke="#6c47ff" stroke-width="1.5"/>
+  <text x="252" y="625" font-family="'Arial Black', Arial, sans-serif" font-size="9" fill="#a78bfa" text-anchor="middle" font-weight="900">Compliance</text>
+  <text x="252" y="639" font-family="Arial, sans-serif" font-size="9" fill="#7080a0" text-anchor="middle">Risk AI</text>
 
-  <!-- Bar 4: AI Security & GuardNet -->
-  <text x="60" y="780" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e2e8f0">AI Security / Threat Detection</text>
-  <rect x="60" y="789" width="820" height="26" rx="5" fill="#ffffff" fill-opacity="0.05"/>
-  <rect x="60" y="789" width="476" height="26" rx="5" fill="url(#barGrad4)"/>
-  <text x="562" y="808" font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#f59e0b">58%</text>
+  <!-- PredictFlow - right -->
+  <line x1="592" y1="630" x2="790" y2="630" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <circle cx="828" cy="630" r="38" fill="#0d0d2a" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="828" y="625" font-family="'Arial Black', Arial, sans-serif" font-size="9" fill="#67e8f9" text-anchor="middle" font-weight="900">PredictFlow</text>
+  <text x="828" y="639" font-family="Arial, sans-serif" font-size="9" fill="#7080a0" text-anchor="middle">Analytics AI</text>
 
-  <!-- Divider -->
-  <rect x="60" y="836" width="960" height="1.5" fill="#1e293b"/>
+  <!-- GuardNet - bottom -->
+  <line x1="540" y1="682" x2="540" y2="750" stroke="url(#accentGrad)" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+  <circle cx="540" cy="788" r="38" fill="#0d0d2a" stroke="#6c47ff" stroke-width="1.5"/>
+  <text x="540" y="783" font-family="'Arial Black', Arial, sans-serif" font-size="10" fill="#a78bfa" text-anchor="middle" font-weight="900">GuardNet</text>
+  <text x="540" y="797" font-family="Arial, sans-serif" font-size="9" fill="#7080a0" text-anchor="middle">Security AI</text>
 
-  <!-- MicroSIS branding block -->
-  <text x="540" y="874" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="1">WE BUILD ALL OF THESE → ONE PLATFORM</text>
+  <!-- Key insight box -->
+  <rect x="60" y="858" width="960" height="100" rx="14" fill="#0f0f2a" stroke="url(#accentGrad)" stroke-width="1.5"/>
+  <text x="110" y="898" font-family="'Arial Black', Arial, sans-serif" font-size="18" fill="url(#accentGrad)" font-weight="900">🔥 HOT TAKE:</text>
+  <text x="270" y="898" font-family="Arial, sans-serif" font-size="17" fill="#ffffff">Companies without agentic AI in 2026 are</text>
+  <text x="110" y="930" font-family="Arial, sans-serif" font-size="17" fill="#ffffff">like companies without email in 2000. </text>
+  <text x="540" y="930" font-family="'Arial Black', Arial, sans-serif" font-size="17" fill="url(#accentGrad)" font-weight="900">Don't be that company.</text>
 
-  <!-- Product pills -->
-  <rect x="60" y="888" width="158" height="36" rx="18" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="139" y="911" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#a855f7" text-anchor="middle">📄 DocMind</text>
-
-  <rect x="234" y="888" width="190" height="36" rx="18" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="1.5"/>
-  <text x="329" y="911" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#06b6d4" text-anchor="middle">⚖️ ComplianceAI</text>
-
-  <rect x="440" y="888" width="178" height="36" rx="18" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
-  <text x="529" y="911" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#10b981" text-anchor="middle">📈 PredictFlow</text>
-
-  <rect x="634" y="888" width="166" height="36" rx="18" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="717" y="911" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#f59e0b" text-anchor="middle">🛡️ GuardNet</text>
-
-  <rect x="816" y="888" width="166" height="36" rx="18" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="899" y="911" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#ec4899" text-anchor="middle">🎙️ VoiceForge</text>
-
-  <!-- Bottom branding bar -->
-  <rect x="0" y="950" width="1080" height="130" fill="#0a0a1a" fill-opacity="0.9"/>
-  <rect x="0" y="950" width="1080" height="3" fill="url(#accentGrad)"/>
-
-  <!-- Logo text -->
-  <text x="75" y="1015" font-family="'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="900" fill="url(#accentGrad)" filter="url(#glow)">MicroSIS</text>
-  <text x="75" y="1048" font-family="'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#475569" letter-spacing="2">Enterprise AI. Simplified.</text>
-
-  <!-- Website + handle -->
-  <text x="1010" y="1005" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#94a3b8" text-anchor="end">microsis.ai</text>
-  <text x="1010" y="1030" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#7c3aed" text-anchor="end">@microsisai</text>
-  <text x="1010" y="1055" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="end">#AgenticAI #EnterprisAI #AIAgents</text>
+  <!-- Bottom CTA -->
+  <text x="540" y="998" font-family="Arial, sans-serif" font-size="15" fill="#a0a8c0" text-anchor="middle">🌐 microsis.ai  |  Build your AI Council today</text>
+  <text x="540" y="1020" font-family="Arial, sans-serif" font-size="13" fill="#6c47ff" text-anchor="middle" letter-spacing="2">#AgenticAI #EnterpriseAI #MicroSIS #AIAgents #FutureOfWork</text>
 
   <!-- Bottom accent bar -->
-  <rect x="0" y="1074" width="1080" height="6" fill="url(#accentGrad)"/>
+  <rect x="0" y="1075" width="1080" height="5" fill="url(#accentGrad)"/>
 </svg>
