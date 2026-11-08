@@ -14,5 +14,12 @@
     "helmet": "^7.1.0",
     "sharp": "^0.34.5",
     "sql.js": "^1.10.0"
+  },
+  "peerDependencies": {
+    "@radix-ui/react-checkbox": "^1.1.2",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.460.0"
   }
 }
