@@ -1,5 +1,5 @@
 const https = require('https');
-const BOT_TOKEN = '8585268044:AAEW-gs9_a1AIB8PzXfbJW7BjMElA9zomtE';
+const BOT_TOKEN = process.env.BOT_TOKEN || '';
 
 function tgAPI(method, body) {
   return new Promise((resolve, reject) => {

@@ -11,11 +11,11 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const GH_TOKEN = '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';
-const RENDER_KEY = 'rnd_2SAfZkPhpB8v5W3QAJH3ksrKdi2K';
-const RENDER_SERVICE_ID = 'srv-d70q8hngi27c73cnpdmg';
-const IG_USER_ID = '34545261891786172';
-const IG_TOKEN = 'IGAAsiitS3VCdBZAFlyak03MDgzTkNlQnAzTlZAOQzlISXdfZAW1aTVBHWXd2a3BMa29tc0tkYnN1R3BLWGxnSWc2VnB3cVVmbjJKT3VKZA2E3LUZASNWptTTR5NmVNZAWxIVkF0eURiOVd6a0xNR3l4aHU2YUE1RGp6SWI2dUJfLVZAmUQZDZD';
+const GH_TOKEN = process.env.GH_TOKEN || '';
+const RENDER_KEY = process.env.RENDER_KEY || '';
+const RENDER_SERVICE_ID = process.env.RENDER_SERVICE_ID || 'srv-d70q8hngi27c73cnpdmg';
+const IG_USER_ID = process.env.IG_USER_ID || '34545261891786172';
+const IG_TOKEN = process.env.IG_TOKEN || '';
 const REPO_OWNER = 'jhemachandra';
 const REPO_NAME = 'microsis-ai';
 const IMAGE_URL = 'https://microsis-ai.onrender.com/marketing/daily-post.png';
